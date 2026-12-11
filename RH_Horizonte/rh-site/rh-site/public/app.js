@@ -39,8 +39,9 @@ async function api(url, { method = "GET", body, admin = false } = {}) {
 }
 
 function parseData(str) {
-  if (typeof str !== "string") return null;
-  const partes = str.split("/");
+  if (str == null || str === "") return null;
+  const s = String(str).trim();
+  const partes = s.split("/");
   if (partes.length !== 3) return null;
   const [d, m, y] = partes.map(Number);
   if (!d || !m || !y) return null;

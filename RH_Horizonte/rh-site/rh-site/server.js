@@ -55,7 +55,12 @@ app.use((req, res, next) => {
 
 if (SERVE_PUBLIC) {
   app.use(express.static(path.join(__dirname, "public"), {
-    maxAge: process.env.NODE_ENV === "production" ? "1h" : 0
+    maxAge: process.env.NODE_ENV === "production" ? "1h" : 0,
+    setHeaders(res, filePath) {
+      if (/(\.(html|js|json))$/i.test(filePath)) {
+        res.set("Cache-Control", "no-cache");
+      }
+    }
   }));
 }
 
