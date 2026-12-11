@@ -1,0 +1,112 @@
+:root{--asfalto:#20262e;--concreto:#e8ebee;--branco:#fff;--amarelo:#f5b700;--verde:#0b6644;--azul:#14539a;--cinza:#53606c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--concreto);color:var(--asfalto);font:500 16px/1.5 Barlow,Arial,sans-serif}
+h1,h2,.marca,.placa strong,.marco,time,dd{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.1}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:.2em 0}
+h2{font-size:1.8rem;margin:0 0 8px}
+.topo{background:var(--asfalto);color:var(--branco);padding:18px max(16px,calc((100% - 1040px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.marca{color:var(--amarelo);font-size:1.9rem;font-weight:700;text-decoration:none}
+.faixa{height:12px;background:repeating-linear-gradient(135deg,var(--amarelo) 0 18px,var(--asfalto) 18px 36px)}
+main{max-width:1072px;margin:auto;padding:24px 16px 48px;min-height:70vh}
+footer{background:var(--asfalto);color:#cbd2d9;text-align:center;padding:20px 16px;font-size:.9rem}
+.busca{display:block;max-width:480px;margin:24px 0}
+.busca input{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;border:2px solid #9aa5b1;border-radius:6px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px}
+/* Cada plano é um botão em formato de placa rodoviária */
+.placa{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;font:inherit;color:var(--branco);background:var(--verde);border:3px solid var(--branco);outline:5px solid var(--verde);margin:5px;border-radius:10px;padding:20px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.placa:hover{transform:translateY(-3px);box-shadow:0 12px 22px #20262e55}
+.placa strong{font-size:2.4rem}
+.placa-num{background:var(--amarelo);color:var(--asfalto);padding:2px 10px;border-radius:4px;font-weight:600}
+.placa-rodape{display:flex;flex-wrap:wrap;gap:8px 20px;width:100%;border-top:2px solid #ffffff88;padding-top:12px;margin-top:10px}
+.abrir{margin-left:auto;text-decoration:underline}
+:focus-visible{outline:3px solid #e85d04!important;outline-offset:3px}
+.voltar{color:var(--azul);font-weight:600}
+.painel-rota{background:var(--verde);color:var(--branco);border:3px solid var(--branco);box-shadow:0 0 0 5px var(--verde);border-radius:10px;padding:20px;margin:18px 5px}
+fieldset{border:0;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}
+legend{font-weight:600;margin-bottom:6px}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:block;padding:10px 18px;border:2px solid var(--branco);border-radius:6px;cursor:pointer}
+fieldset input:checked+span{background:var(--branco);color:var(--verde);font-weight:600}
+fieldset input:focus-visible+span{outline:3px solid var(--amarelo);outline-offset:2px}
+.botao{display:inline-block;background:var(--amarelo);color:var(--asfalto);font-weight:600;text-decoration:none;padding:10px 16px;border-radius:6px}
+.aviso{font-size:.88rem;margin-bottom:0}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px;background:var(--amarelo);border:2px solid var(--amarelo);margin:28px 0}
+.numeros div{background:var(--asfalto);color:var(--branco);padding:14px}
+dt{font-size:.9rem;color:#cbd2d9}
+dd{margin:4px 0 0;font-size:1.5rem;font-weight:700}
+.colunas{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+progress{width:100%;height:12px;accent-color:var(--verde)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filtros button{font:inherit;padding:8px 12px;border:2px solid var(--asfalto);border-radius:6px;background:var(--branco);color:var(--asfalto);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--asfalto);color:var(--branco)}
+/* A estrada: elemento principal do visual */
+.estrada{list-style:none;padding:0;margin:0;position:relative}
+.estrada::before{content:"";position:absolute;left:0;top:0;bottom:0;width:44px;background:var(--asfalto);border-radius:6px}
+.estrada::after{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(var(--amarelo) 0 14px,transparent 14px 26px)}
+.parada{position:relative;padding:0 0 12px 58px}
+.marco{position:absolute;z-index:1;left:6px;top:14px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--branco);border:3px solid var(--amarelo);font-weight:700}
+details,.final{background:var(--branco);border-radius:8px;border-left:6px solid var(--amarelo)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+summary strong,summary small,.final small{display:block}
+small{color:var(--cinza);font-size:.9rem}
+time{font-size:1.4rem;font-weight:700}
+.detalhe{padding:0 14px 14px;border-top:1px solid var(--concreto)}
+.check{display:block;margin-top:14px}
+.fiscal details{border-color:var(--azul)}
+.fiscal .marco{border-color:var(--azul);background:var(--azul);color:var(--branco)}
+.feita details{background:#ddf0e6}
+.feita .marco{background:var(--verde);border-color:var(--branco);color:var(--branco)}
+.final{padding:14px;border-color:var(--verde)}
+aside{position:sticky;top:16px;background:var(--branco);border-top:10px solid var(--amarelo);border-radius:8px;padding:18px}
+aside ul{list-style:none;padding:0;margin:0}
+aside li{padding:10px 0;border-bottom:1px solid var(--concreto)}
+aside li strong{display:block}
+@media(max-width:760px){.colunas{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Botão e janela de rotogramas */
+.topo-acoes{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+button.botao{border:0;font:600 1rem Barlow,Arial,sans-serif;cursor:pointer}
+dialog{width:min(560px,calc(100% - 32px));max-height:85vh;padding:0;border:3px solid var(--branco);border-radius:10px;background:var(--concreto);color:var(--asfalto);box-shadow:0 0 0 5px var(--verde)}
+dialog::backdrop{background:#20262ecc}
+.janela-topo{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:var(--verde);color:var(--branco)}
+.janela-topo h2{margin:0}
+.janela-topo button{font:inherit;padding:6px 14px;background:transparent;color:var(--branco);border:2px solid var(--branco);border-radius:6px;cursor:pointer}
+#lista-rotogramas{list-style:none;margin:0;padding:12px}
+#lista-rotogramas li+li{margin-top:8px}
+#lista-rotogramas a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--branco);color:inherit;text-decoration:none;border-left:6px solid var(--amarelo);border-radius:8px}
+#lista-rotogramas a:hover{background:#fff4cc}
+#lista-rotogramas span{flex:none;background:var(--amarelo);padding:6px 10px;border-radius:6px;font-size:.9rem;font-weight:600}
+
+/* Mapa, alertas e contatos */
+.area-mapa{margin:0 0 28px}
+#mapa{height:420px;border:3px solid var(--branco);box-shadow:0 0 0 4px var(--verde);border-radius:8px;margin:0 4px;position:relative;z-index:0}
+.pino{display:grid;place-items:center;background:var(--verde);color:var(--branco);border:3px solid var(--branco);border-radius:50%;font-weight:700;box-shadow:0 2px 6px #0007}
+.pino-alerta{background:#b42318}
+.alerta{background:#fff4cc;border-left:6px solid var(--amarelo);padding:10px 12px;border-radius:6px}
+summary small.conferir{color:#b42318;font-weight:600}
+.detalhe .botao{margin:0 6px 6px 0}
+.titulo-contatos{margin-top:24px}
+aside a{color:var(--azul);font-weight:600;display:inline-block;padding:4px 0}
+aside{position:static}
+
+/* Mapa por endereço */
+.seletor-mapa{display:flex;flex-wrap:wrap;gap:8px}
+.seletor-mapa button{font:600 1rem Barlow,Arial,sans-serif;min-width:44px;min-height:44px;padding:6px 12px;border:3px solid var(--amarelo);border-radius:22px;background:var(--branco);color:var(--asfalto);cursor:pointer}
+.seletor-mapa button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:var(--branco)}
+#mapa-endereco{display:block;width:calc(100% - 8px);height:380px;margin:0 4px;border:3px solid var(--branco);box-shadow:0 0 0 4px var(--verde);border-radius:8px;background:#d9dde1}
+/* Controle de jornada e histórico */
+.jornada{background:var(--branco);border-top:10px solid var(--amarelo);border-radius:8px;padding:18px;margin:0 0 28px}
+.relogios{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.relogios div{background:var(--asfalto);color:var(--branco);border-radius:8px;padding:12px}
+.relogios dd{font-size:2rem;font-variant-numeric:tabular-nums}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
+.acoes button{font:600 1rem Barlow,Arial,sans-serif;padding:12px 16px;border:2px solid var(--asfalto);border-radius:6px;background:var(--branco);color:var(--asfalto);cursor:pointer}
+.acoes button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:var(--branco)}
+.acoes button.principal{background:var(--amarelo);border-color:var(--amarelo)}
+.aviso-jornada{padding:10px 12px;border-radius:6px;border-left:6px solid var(--azul);background:#e5eefa;margin:10px 0}
+.aviso-jornada.atencao{border-color:var(--amarelo);background:#fff4cc}
+.aviso-jornada.critico{border-color:#b42318;background:#fde8e6;font-weight:600}
+.historico details{margin-bottom:8px;background:var(--concreto)}
+.historico{margin-top:28px;padding-top:18px;border-top:1px solid var(--concreto)}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizonte Logísticas | Portal de Acessos</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header><div class="wrap">
+ <div class="marca">
+    <img src="img/H-L.jpg" width="60px">
+  <div>Horizonte<small>Logísticas</small></div>
+ </div>
+ <button id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+ <nav id="nav"><a href="#acessos">Acessos</a><a href="#fotos">Nossa operação</a><a href="#sobre">Sobre</a></nav>
+</div></header>
+
+<div class="hero" id="hero">
+ <div class="wrap">
+  <h1>Todos os caminhos <span>em um só lugar</span></h1>
+  <p>Portal de acessos da Empurrada Equatorial, escolha o sistema e siga viagem.</p>
+  
+ </div>
+ <svg class="cena" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle cx="850" cy="165" r="75" fill="#ffd36b" opacity=".85"/>
+  <path d="M0 160 160 90l130 65 150-80 190 100 190-60 180 50 200-75v140H0z" fill="#3a3156" opacity=".75"/>
+  <path d="M0 190 230 145l240 45 260-35 230 35 240-40v80H0z" fill="#1a2440"/>
+ </svg>
+ <div class="estrada"></div>
+ <svg class="caminhao" viewBox="0 0 430 150" aria-hidden="true">
+  <rect x="5" y="8" width="285" height="100" rx="6" fill="#f4f7fb"/>
+  <rect x="5" y="86" width="285" height="12" fill="#ff7a1a"/>
+  <text x="147" y="60" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="38" font-weight="800" font-style="italic" fill="#0e2748">HORIZONTE</text>
+  <text x="147" y="78" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" letter-spacing="7" fill="#ff7a1a">LOGÍSTICAS</text>
+  <path d="M300 35h66l38 42 17 9v32H300z" fill="#ff7a1a"/>
+  <path d="M338 46h24l28 32h-52z" fill="#bfe3ff"/>
+  <rect x="10" y="108" width="411" height="14" fill="#252d3d"/>
+  <g id="rodas"></g>
+ </svg>
+</div>
+<div class="fita"></div>
+
+<main>
+<section id="acessos"><div class="wrap">
+ <h2>Central de acessos</h2>
+ <p class="sub">Clique em um card para abrir o sistema em uma nova aba.</p>
+ <div class="ferramentas">
+  <input id="busca" type="search" placeholder="🔎 Buscar sistema..." aria-label="Buscar sistema">
+  <div class="filtros" id="filtros"></div>
+ </div>
+ <div class="grade" id="grade"></div>
+ <p class="vazio" id="vazio">Nenhum sistema encontrado.</p>
+</div></section>
+
+<section class="escuro" id="fotos"><div class="wrap">
+ <h2>Nossa operação</h2>
+ <p class="sub">Frota, armazém e equipe.</p>
+ <div class="fotos" id="galeria"></div>
+</div></section>
+
+<section id="sobre"><div class="wrap">
+ <h2>Horizonte Logísticas</h2>
+ <div class="pilares">
+  <div class="pilar"><h3>🚛 Transporte</h3><p>Cada carga com destino certo e acompanhamento de ponta a ponta.</p></div>
+  <div class="pilar"><h3>⏱️ Pontualidade</h3><p>Rotas planejadas para respeitar prazos e compromissos.</p></div>
+  <div class="pilar"><h3>🤝 Equipe</h3><p>Motoristas e operação conectados em um mesmo portal.</p></div>
+ </div>
+</div></section>
+</main>
+
+<div class="fita"></div>
+<footer><div class="wrap">© <span id="ano"></span> Horizonte Logísticas · Portal de Acessos</div></footer>
+<div id="aviso" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horizonte Logística | Planos de viagem</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="#" class="marca">Horizonte Logística</a>
+    <div class="topo-acoes">
+      <span>Consulta de planos de viagem</span>
+      <button id="abrir-rotogramas" class="botao" type="button" aria-haspopup="dialog">📩 Baixar rotogramas 📩</button>
+      
+    </div>
+  </header>
+  <div class="faixa" aria-hidden="true"></div>
+
+  <main>
+    <section id="tela-lista">
+      <h1>Planos de viagem</h1>
+      <p>Escolha um plano para ver a rota, as paradas e as regras da jornada.</p>
+      <label class="busca">Buscar por plano, origem, destino ou cidade
+        <input id="busca" type="search" placeholder="Ex.: Capanema">
+      </label>
+      <div id="lista" class="lista"></div>
+    </section>
+    <section id="tela-plano" hidden></section>
+  </main>
+
+  <dialog id="janela-rotogramas" aria-labelledby="titulo-rotogramas">
+    <div class="janela-conteudo">
+      <div class="janela-topo">
+        <h2 id="titulo-rotogramas">Rotogramas</h2>
+        <button id="fechar-rotogramas" type="button">Fechar</button>
+      </div>
+      <ul id="lista-rotogramas"></ul>
+    </div>
+  </dialog>
+
+  <footer>Tempos, distâncias e endereços vêm da planilha original. Alterações exigem validação.</footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="dados.js"></script>
+  <script src="jornada.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
