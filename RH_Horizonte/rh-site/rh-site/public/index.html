@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta RH | Gente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">G</div>
+      <div>
+        <strong>Gente &amp; Gestão</strong>
+        <span>Portal de consulta RH</span>
+      </div>
+    </div>
+    <nav class="menu">
+      <button class="menu-btn active" data-view="consulta">Consulta</button>
+      <button class="menu-btn" data-view="admin" id="btnAdmin">
+        <span id="lockIcon">🔒</span> Admin
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= CONSULTA ================= -->
+    <section id="view-consulta" class="view active">
+      <div class="hero">
+        <h1>Consulte sua matrícula</h1>
+        <p>Digite o número da sua matrícula para ver os dados do seu registro.</p>
+        <form id="formBusca" class="search">
+          <input id="inputMatricula" type="text" inputmode="numeric" placeholder="Ex.: 801655" autocomplete="off">
+          <button type="submit">Consultar</button>
+        </form>
+      </div>
+      <div id="resultado"></div>
+    </section>
+
+    <!-- ================= ADMIN ================= -->
+    <section id="view-admin" class="view">
+      <div class="admin-head">
+        <div>
+          <h1>Painel administrativo</h1>
+          <p>Cole as linhas copiadas da planilha, formate e adicione à lista.</p>
+        </div>
+        <button class="btn ghost" id="btnSair">Bloquear painel</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span id="statTotal">0</span><small>Registros cadastrados</small></div>
+        <div class="stat"><span id="statEmpurradas">0</span><small>Com status "Empurrada"</small></div>
+        <div class="stat"><span id="statPreview">0</span><small>Linhas no formatador</small></div>
+      </div>
+
+      <div class="card">
+        <h2>1. Formatador em lote</h2>
+        <p class="hint">Formato por linha: <code>matrícula  nome  data original  nova data  status</code> (separado por TAB ou espaços).</p>
+        <textarea id="entrada" rows="7" placeholder="801655	ADAO ROBERTO ALVES GALVAO	01/01/2027	01/02/2027	Empurrada"></textarea>
+        <div class="actions">
+          <button class="btn primary" id="btnFormatar">Formatar</button>
+          <button class="btn ghost" id="btnLimparEntrada">Limpar</button>
+          <button class="btn ghost" id="btnExemplo">Inserir exemplo</button>
+        </div>
+
+        <div id="previewBox" class="hidden">
+          <h3>Pré-visualização</h3>
+          <div id="previewResumo" class="resumo"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Matrícula</th><th>Nome</th><th>Data original</th><th>Nova data</th><th>Status</th><th>Situação</th></tr></thead>
+              <tbody id="previewBody"></tbody>
+            </table>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="btnAdicionar">Adicionar à lista</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>2. Lista cadastrada</h2>
+          <input id="filtroLista" type="text" placeholder="Filtrar por matrícula ou nome...">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Matrícula</th><th>Nome</th><th>Data original</th><th>Nova data</th><th>Status</th><th></th></tr></thead>
+            <tbody id="listaBody"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button class="btn ghost" id="btnAtualizar">Atualizar lista</button>
+          <button class="btn ghost" id="btnCopiar">Copiar JSON</button>
+        </div>
+        <p class="hint">Os registros ficam salvos no banco de dados e aparecem para todos os usuários na consulta.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">Gente &amp; Gestão · Portal de consulta RH</footer>
+
+  <!-- Modal de senha -->
+  <div id="modal" class="modal hidden">
+    <form id="formSenha" class="modal-box">
+      <h2>🔒 Área restrita</h2>
+      <p>Digite a senha para acessar o painel admin.</p>
+      <input id="inputSenha" type="password" placeholder="Senha" autocomplete="off">
+      <div id="erroSenha" class="erro hidden">Senha incorreta.</div>
+      <div class="actions">
+        <button type="submit" class="btn primary">Desbloquear</button>
+        <button type="button" class="btn ghost" id="btnCancelarSenha">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
