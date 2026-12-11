@@ -32,7 +32,7 @@
         <h1>Consulte sua matrícula</h1>
         <p>Digite o número da sua matrícula para ver os dados do seu registro.</p>
         <form id="formBusca" class="search">
-          <input id="inputMatricula" type="text" inputmode="numeric" placeholder="Ex.: 801655" autocomplete="off">
+          <input id="inputMatricula" type="text" inputmode="numeric" placeholder="Ex.: 999999" autocomplete="off">
           <button type="submit">Consultar</button>
         </form>
       </div>
@@ -51,13 +51,13 @@
 
       <div class="stats">
         <div class="stat"><span id="statTotal">0</span><small>Registros cadastrados</small></div>
-        <div class="stat"><span id="statEmpurradas">0</span><small>Com status "Empurrada"</small></div>
+        <div class="stat"><span id="statEmpurradas">0</span><small>Com operação "Empurrada"</small></div>
         <div class="stat"><span id="statPreview">0</span><small>Linhas no formatador</small></div>
       </div>
 
       <div class="card">
         <h2>1. Formatador em lote</h2>
-        <p class="hint">Formato por linha: <code>matrícula  nome  data original  nova data  status</code> (separado por TAB ou espaços).</p>
+        <p class="hint">Formato por linha: <code>matrícula  nome  início das férias  fim das férias  operação</code> (separado por TAB ou espaços).</p>
         <textarea id="entrada" rows="7" placeholder="801655	ADAO ROBERTO ALVES GALVAO	01/01/2027	01/02/2027	Empurrada"></textarea>
         <div class="actions">
           <button class="btn primary" id="btnFormatar">Formatar</button>
@@ -70,7 +70,7 @@
           <div id="previewResumo" class="resumo"></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Matrícula</th><th>Nome</th><th>Data original</th><th>Nova data</th><th>Status</th><th>Situação</th></tr></thead>
+              <thead><tr><th>Matrícula</th><th>Nome</th><th>Início das férias</th><th>Fim das férias</th><th>Operação</th><th>Situação</th></tr></thead>
               <tbody id="previewBody"></tbody>
             </table>
           </div>
@@ -87,7 +87,7 @@
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Matrícula</th><th>Nome</th><th>Data original</th><th>Nova data</th><th>Status</th><th></th></tr></thead>
+            <thead><tr><th>Matrícula</th><th>Nome</th><th>Início das férias</th><th>Fim das férias</th><th>Operação</th><th></th></tr></thead>
             <tbody id="listaBody"></tbody>
           </table>
         </div>

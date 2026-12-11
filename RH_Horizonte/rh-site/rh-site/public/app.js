@@ -2,14 +2,18 @@
 const AUTH_KEY = "rh_admin_token";
 const API_BASE = String(window.RH_API_BASE || "").trim().replace(/\/+$/, "");
 
+/* Campos de cada registro (mesmos nomes do banco e da API):
+   matricula, nome, inicio_Ferias, Fim_Ferias, operacao */
+
 /* ============ Estado ============ */
 let dados = []; // lista completa (só carregada no painel admin)
 let previewAtual = [];
 
 /* ============ Helpers ============ */
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const normMat = (s) => String(s).replace(/\D/g, "").replace(/^0+/, "");
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const normMat = (s) => String(s == null ? "" : s).replace(/\D/g, "").replace(/^0+/, "");
+const vazio = (v) => (v ? esc(v) : "—");
 
 function toast(msg) {
   const t = $("toast");
@@ -19,7 +23,7 @@ function toast(msg) {
   toast._t = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
-/* Chamada à API. Com admin:true envia a senha validada no cabeçalho. */
+/* Chamada à API. Com admin:true envia o token da sessão. */
 async function api(url, { method = "GET", body, admin = false } = {}) {
   const headers = {};
   if (body) headers["Content-Type"] = "application/json";
@@ -35,7 +39,11 @@ async function api(url, { method = "GET", body, admin = false } = {}) {
 }
 
 function parseData(str) {
-  const [d, m, y] = str.split("/").map(Number);
+  if (typeof str !== "string") return null;
+  const partes = str.split("/");
+  if (partes.length !== 3) return null;
+  const [d, m, y] = partes.map(Number);
+  if (!d || !m || !y) return null;
   const dt = new Date(Date.UTC(y, m - 1, d));
   if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
   return dt;
@@ -44,21 +52,58 @@ function fmtData(dt) {
   const p = (n) => String(n).padStart(2, "0");
   return `${p(dt.getUTCDate())}/${p(dt.getUTCMonth() + 1)}/${dt.getUTCFullYear()}`;
 }
-function iniciais(nome) {
-  const p = nome.trim().split(/\s+/);
-  return ((p[0] || "")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+
+/* Converte qualquer data vinda da API (dd/mm/aaaa, aaaa-mm-dd, ISO do Mongo) para dd/mm/aaaa */
+function dataBR(v) {
+  if (v == null || v === "") return "";
+  const s = String(v).trim();
+  if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(s)) {
+    const [d, m, y] = s.split("/");
+    return `${d.padStart(2, "0")}/${m.padStart(2, "0")}/${y}`;
+  }
+  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
+  return s;
 }
-function badgeClass(status) {
-  const s = status.toLowerCase();
+
+/* Garante os 5 campos como texto, mesmo que a API mande embrulhado, com outro nome ou com data em ISO. */
+function normalizarRegistro(raw) {
+  let o = raw;
+  if (o && typeof o === "object" && !Array.isArray(o)) {
+    o = o.registro || o.record || o.item || o.data || o;
+  }
+  if (!o || typeof o !== "object" || Array.isArray(o)) return null;
+
+  const mapa = {};
+  Object.keys(o).forEach((k) => { mapa[k.toLowerCase().replace(/[^a-z0-9]/g, "")] = o[k]; });
+  const get = (...nomes) => {
+    for (const n of nomes) {
+      const v = mapa[n];
+      if (v != null && v !== "") return String(v);
+    }
+    return "";
+  };
+
+  return {
+    matricula: get("matricula", "mat"),
+    nome: get("nome", "name", "colaborador"),
+    inicio_Ferias: dataBR(get("inicioferias", "datainicio", "inicio", "dataoriginal", "datainicial")),
+    Fim_Ferias: dataBR(get("fimferias", "datafim", "fim", "novadata", "datafinal")),
+    operacao: get("operacao", "status", "situacao")
+  };
+}
+
+function iniciais(nome) {
+  const p = String(nome || "").trim().split(/\s+/).filter(Boolean);
+  if (!p.length) return "?";
+  return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+}
+function badgeClass(operacao) {
+  const s = String(operacao || "").toLowerCase();
   if (s.includes("empurr")) return "push";
   if (s.includes("ok") || s.includes("conclu") || s.includes("aprov")) return "ok";
   if (s.includes("cancel") || s.includes("neg")) return "bad";
   return "";
-}
-function diasEntre(a, b) {
-  const da = parseData(a), db = parseData(b);
-  if (!da || !db) return null;
-  return Math.round((db - da) / 86400000);
 }
 
 /* ============ Menu / navegação ============ */
@@ -115,7 +160,7 @@ $("formSenha").addEventListener("submit", async (e) => {
   }
   if (r.ok) {
     if (!r.data || !r.data.token) {
-      $("erroSenha").textContent = "Resposta invalida do servidor.";
+      $("erroSenha").textContent = "Resposta inválida do servidor.";
       $("erroSenha").classList.remove("hidden");
       return;
     }
@@ -172,35 +217,39 @@ $("formBusca").addEventListener("submit", async (e) => {
     return;
   }
 
-  const reg = r.data;
-  const dias = diasEntre(reg.dataOriginal, reg.novaData);
-  const diasTxt = dias === null ? "" : (dias >= 0 ? `+${dias} dias` : `${dias} dias`);
+  const reg = normalizarRegistro(r.data);
+  if (!reg || (!reg.nome && !reg.inicio_Ferias && !reg.Fim_Ferias)) {
+    console.error("Resposta inesperada da API:", r.data);
+    box.innerHTML = `<div class="empty"><div class="icon">⚠️</div><strong>Dados do registro incompletos</strong>O servidor respondeu, mas sem os campos esperados.</div>`;
+    return;
+  }
+  if (!reg.matricula) reg.matricula = mat;
 
   box.innerHTML = `
     <div class="result">
       <div class="result-head">
         <div class="who">
           <div class="avatar">${esc(iniciais(reg.nome))}</div>
-          <div><h2>${esc(reg.nome)}</h2><small>Matrícula ${esc(reg.matricula)}</small></div>
+          <div><h2>${vazio(reg.nome)}</h2><small>Matrícula ${esc(reg.matricula)}</small></div>
         </div>
-        <span class="badge ${badgeClass(reg.status)}">${esc(reg.status)}</span>
+        <span class="badge ${badgeClass(reg.operacao)}">${vazio(reg.operacao)}</span>
       </div>
 
       <div class="timeline">
-        <div class="date-box"><small>Data original</small><strong>${esc(reg.dataOriginal)}</strong></div>
-        <div class="arrow"><b>➜</b>${esc(diasTxt)}</div>
-        <div class="date-box new"><small>Nova data</small><strong>${esc(reg.novaData)}</strong></div>
+        <div class="date-box"><small>Início das férias</small><strong>${vazio(reg.inicio_Ferias)}</strong></div>
+        <div class="arrow"><b>➜</b>até</div>
+        <div class="date-box new"><small>Fim das férias</small><strong>${vazio(reg.Fim_Ferias)}</strong></div>
       </div>
 
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Matrícula</th><th>Nome</th><th>Data original</th><th>Nova data</th><th>Status</th></tr></thead>
+          <thead><tr><th>Matrícula</th><th>Nome</th><th>Início das férias</th><th>Fim das férias</th><th>Operação</th></tr></thead>
           <tbody><tr>
             <td class="mono">${esc(reg.matricula)}</td>
-            <td>${esc(reg.nome)}</td>
-            <td>${esc(reg.dataOriginal)}</td>
-            <td>${esc(reg.novaData)}</td>
-            <td><span class="badge ${badgeClass(reg.status)}">${esc(reg.status)}</span></td>
+            <td>${vazio(reg.nome)}</td>
+            <td>${vazio(reg.inicio_Ferias)}</td>
+            <td>${vazio(reg.Fim_Ferias)}</td>
+            <td><span class="badge ${badgeClass(reg.operacao)}">${vazio(reg.operacao)}</span></td>
           </tr></tbody>
         </table>
       </div>
@@ -222,9 +271,9 @@ function formatarTexto(texto) {
       obj: {
         matricula: m[1],
         nome: m[2].replace(/\s+/g, " ").trim().toUpperCase(),
-        dataOriginal: fmtData(d1),
-        novaData: fmtData(d2),
-        status: m[5].replace(/\s+/g, " ").trim()
+        inicio_Ferias: fmtData(d1),
+        Fim_Ferias: fmtData(d2),
+        operacao: m[5].replace(/\s+/g, " ").trim()
       }
     };
   });
@@ -240,7 +289,8 @@ $("btnFormatar").addEventListener("click", () => {
 function renderPreview() {
   const ok = previewAtual.filter((p) => p.ok);
   const bad = previewAtual.length - ok.length;
-  const existentes = ok.filter((p) => dados.some((d) => normMat(d.matricula) === normMat(p.obj.matricula))).length;
+  const jaExiste = (o) => dados.some((d) => normMat(d.matricula) === normMat(o.matricula));
+  const existentes = ok.filter((p) => jaExiste(p.obj)).length;
 
   $("previewBox").classList.remove("hidden");
   $("statPreview").textContent = previewAtual.length;
@@ -254,11 +304,11 @@ function renderPreview() {
       return `<tr class="invalid"><td colspan="5" class="mono">${esc(p.original)}</td><td><span class="badge bad">${esc(p.erro)} (linha ${p.n})</span></td></tr>`;
     }
     const o = p.obj;
-    const ja = dados.some((d) => normMat(d.matricula) === normMat(o.matricula));
+    const ja = jaExiste(o);
     return `<tr>
       <td class="mono">${esc(o.matricula)}</td><td>${esc(o.nome)}</td>
-      <td>${esc(o.dataOriginal)}</td><td>${esc(o.novaData)}</td>
-      <td><span class="badge ${badgeClass(o.status)}">${esc(o.status)}</span></td>
+      <td>${esc(o.inicio_Ferias)}</td><td>${esc(o.Fim_Ferias)}</td>
+      <td><span class="badge ${badgeClass(o.operacao)}">${esc(o.operacao)}</span></td>
       <td><span class="badge ${ja ? "push" : "ok"}">${ja ? "Atualizar" : "Novo"}</span></td>
     </tr>`;
   }).join("");
@@ -304,8 +354,9 @@ $("btnExemplo").addEventListener("click", () => {
 async function carregarLista() {
   try {
     const r = await api("/api/registros", { admin: true });
-    if (r.ok && Array.isArray(r.data)) {
-      dados = r.data;
+    const lista = Array.isArray(r.data) ? r.data : (r.data && (r.data.registros || r.data.data || r.data.items));
+    if (r.ok && Array.isArray(lista)) {
+      dados = lista.map(normalizarRegistro).filter(Boolean);
       renderAdmin();
     } else if (r.status !== 401) {
       toast("Não foi possível carregar a lista");
@@ -317,16 +368,16 @@ async function carregarLista() {
 
 function renderAdmin() {
   $("statTotal").textContent = dados.length;
-  $("statEmpurradas").textContent = dados.filter((d) => d.status.toLowerCase().includes("empurr")).length;
+  $("statEmpurradas").textContent = dados.filter((d) => d.operacao.toLowerCase().includes("empurr")).length;
 
   const f = $("filtroLista").value.trim().toLowerCase();
   const lista = dados.filter((d) => !f || d.matricula.includes(f) || d.nome.toLowerCase().includes(f));
 
   $("listaBody").innerHTML = lista.length
     ? lista.map((d) => `<tr>
-        <td class="mono">${esc(d.matricula)}</td><td>${esc(d.nome)}</td>
-        <td>${esc(d.dataOriginal)}</td><td>${esc(d.novaData)}</td>
-        <td><span class="badge ${badgeClass(d.status)}">${esc(d.status)}</span></td>
+        <td class="mono">${esc(d.matricula)}</td><td>${vazio(d.nome)}</td>
+        <td>${vazio(d.inicio_Ferias)}</td><td>${vazio(d.Fim_Ferias)}</td>
+        <td><span class="badge ${badgeClass(d.operacao)}">${vazio(d.operacao)}</span></td>
         <td><button class="btn danger small" data-del="${esc(d.matricula)}">Remover</button></td>
       </tr>`).join("")
     : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">Nenhum registro encontrado.</td></tr>`;

@@ -150,31 +150,57 @@ function registraTentativaIncorreta(req) {
 function validarRegistro(registro) {
   if (!registro || typeof registro !== "object") return null;
 
+  // Campos oficiais (iguais aos do banco): inicio_Ferias, Fim_Ferias, operacao.
+  // Ainda aceita os nomes antigos (dataOriginal, novaData, status) na entrada.
   const matricula = String(registro.matricula || "").trim();
   const nome = String(registro.nome || "").trim();
-  const dataOriginal = String(registro.dataOriginal || "").trim();
-  const novaData = String(registro.novaData || "").trim();
-  const status = String(registro.status || "").trim();
+  const inicio = String(registro.inicio_Ferias || registro.dataOriginal || "").trim();
+  const fim = String(registro.Fim_Ferias || registro.novaData || "").trim();
+  const operacao = String(registro.operacao || registro.status || "").trim();
 
   if (!/^\d+$/.test(matricula) || matricula.length > 20) return null;
   if (!nome || nome.length > 200) return null;
-  const dataOriginalNormalizada = validarData(dataOriginal);
-  const novaDataNormalizada = validarData(novaData);
-  if (!dataOriginalNormalizada || !novaDataNormalizada) return null;
-  if (!status || status.length > 60) return null;
+  const inicioNormalizado = validarData(inicio);
+  const fimNormalizado = validarData(fim);
+  if (!inicioNormalizado || !fimNormalizado) return null;
+  if (!operacao || operacao.length > 60) return null;
 
   return {
     matricula,
     matriculaNorm: normMat(matricula),
     nome,
-    dataOriginal: dataOriginalNormalizada,
-    novaData: novaDataNormalizada,
-    status
+    inicio_Ferias: inicioNormalizado,
+    Fim_Ferias: fimNormalizado,
+    operacao
   };
 }
 
-function publico({ matricula, nome, inicio_Ferias, Fim_Ferias, operacao }) {
-  return { matricula, nome, inicio_Ferias, Fim_Ferias, operacao };
+// Converte qualquer data guardada no banco (texto dd/mm/aaaa, ISO ou Date) para dd/mm/aaaa
+function dataBR(valor) {
+  if (valor === undefined || valor === null || valor === "") return "";
+  const pad = (n) => String(n).padStart(2, "0");
+  if (valor instanceof Date) {
+    if (Number.isNaN(valor.getTime())) return "";
+    return `${pad(valor.getUTCDate())}/${pad(valor.getUTCMonth() + 1)}/${valor.getUTCFullYear()}`;
+  }
+  const texto = String(valor).trim();
+  const br = texto.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (br) return `${pad(br[1])}/${pad(br[2])}/${br[3]}`;
+  const iso = texto.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
+  return texto;
+}
+
+// O que a API devolve. Lê os campos oficiais e, se faltarem, os nomes antigos (registros salvos
+// pela versão anterior do painel). Tudo sai como texto, nunca undefined.
+function publico(doc) {
+  return {
+    matricula: String(doc.matricula ?? ""),
+    nome: String(doc.nome ?? ""),
+    inicio_Ferias: dataBR(doc.inicio_Ferias ?? doc.dataOriginal),
+    Fim_Ferias: dataBR(doc.Fim_Ferias ?? doc.novaData),
+    operacao: String(doc.operacao ?? doc.status ?? "")
+  };
 }
 
 async function main() {
