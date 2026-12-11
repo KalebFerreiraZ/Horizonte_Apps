@@ -173,8 +173,8 @@ function validarRegistro(registro) {
   };
 }
 
-function publico({ matricula, nome, dataOriginal, novaData, status }) {
-  return { matricula, nome, dataOriginal, novaData, status };
+function publico({ matricula, nome, inicio_Ferias, Fim_Ferias, operacao }) {
+  return { matricula, nome, inicio_Ferias, Fim_Ferias, operacao };
 }
 
 async function main() {
