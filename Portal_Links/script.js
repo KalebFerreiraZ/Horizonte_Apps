@@ -6,7 +6,7 @@
 // url vazio = aparece como "Em breve".
 const SISTEMAS = [
  {nome:"DAP / Pagamentos", desc:"Consulte suas RVs e diárias.", icone:"🧾", cat:"Financeiro", url:"https://finnaly-mannage-app.vercel.app", destaque:true},
- {nome:"Operação", desc:"Acompanhe a posição e o status das entregas.", icone:"📍", cat:"Operação", url:""},
+ {nome:"Operação", desc:"Acompanhe a Posição e a Rota de Viagems", icone:"📍", cat:"Operação", url:"https://horizonte-planodeviagem.vercel.app",destaque:true},
  {nome:"Segurança", desc:"Abra e consulte solicitações de coleta.", icone:"🦺", cat:"Operação", url:"https://finnaly-mannage-app.vercel.app/seguranca",destaque:true},
  {nome:"Canhotos e Comprovantes", desc:"Envie e localize comprovantes de entrega.", icone:"📸", cat:"Operação", url:""},
  {nome:"Frota", desc:"Registre a vistoria do veículo e manutenções.", icone:"🔧", cat:"Frota", url:""},
