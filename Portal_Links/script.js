@@ -11,7 +11,7 @@ const SISTEMAS = [
  {nome:"Canhotos e Comprovantes", desc:"Envie e localize comprovantes de entrega.", icone:"📸", cat:"Operação", url:""},
  {nome:"Frota", desc:"Registre a vistoria do veículo e manutenções.", icone:"🔧", cat:"Frota", url:""},
  {nome:"Abastecimento", desc:"consulte a sua media", icone:"⛽", cat:"Frota", url:"https://finnaly-mannage-app.vercel.app/consumos",destaque:true},
- {nome:"RH / gente", desc:"Holerites, férias e documentos.", icone:"👷", cat:"RH", url:""},
+ {nome:"RH / gente", desc:"Holerites, férias e documentos.", icone:"👷", cat:"RH", url:"https://rh-consultor.onrender.com",destaque:true},
  {nome:"Suporte e Chamados", desc:"Peça ajuda ou reporte um problema.", icone:"🎧", cat:"Suporte", url:""}
 ];
 
