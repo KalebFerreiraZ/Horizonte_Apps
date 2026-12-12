@@ -7,11 +7,11 @@
 const SISTEMAS = [
  {nome:"DAP / Pagamentos", desc:"Consulte suas RVs e diárias.", icone:"🧾", cat:"Financeiro", url:"https://finnaly-mannage-app.vercel.app", destaque:true},
  {nome:"Operação", desc:"Acompanhe a Posição e a Rota de Viagems", icone:"📍", cat:"Operação", url:"https://horizonte-planodeviagem.vercel.app",destaque:true},
- {nome:"Segurança", desc:"Abra e consulte seu provedor", icone:"🦺", cat:"Operação", url:"https://finnaly-mannage-app.vercel.app/seguranca",destaque:true},
+ {nome:"Segurança", desc:"Abra e consulte seu prontuário", icone:"🦺", cat:"Operação", url:"https://finnaly-mannage-app.vercel.app/seguranca",destaque:true},
  {nome:"Canhotos e Comprovantes", desc:"Envie e localize comprovantes de entrega.", icone:"📸", cat:"Operação", url:""},
- {nome:"Frota", desc:"Registre a vistoria do veículo e manutenções.", icone:"🔧", cat:"Frota", url:"https://finnaly-mannage-app.vercel.app/frota", destaque:true},
- {nome:"Abastecimento", desc:"consulte a sua media", icone:"⛽", cat:"Frota", url:"https://finnaly-mannage-app.vercel.app/consumos",destaque:true},
- {nome:"RH / gente", desc:"Holerites, férias e documentos.", icone:"👷", cat:"RH", url:"https://rh-consultor.onrender.com",destaque:true},
+ {nome:"Frota", desc:"Consulte as suas manutenções", icone:"🔧", cat:"Frota", url:"https://finnaly-mannage-app.vercel.app/frota", destaque:true},
+ {nome:"Abastecimento", desc:"Consulte a sua media", icone:"⛽", cat:"Frota", url:"https://finnaly-mannage-app.vercel.app/consumos",destaque:true},
+ {nome:"RH / gente", desc:"Ferias e documentações", icone:"👷", cat:"RH", url:"https://rh-consultor.onrender.com",destaque:true},
  {nome:"Suporte e Chamados", desc:"Peça ajuda ou reporte um problema.", icone:"🎧", cat:"Suporte", url:""}
 ];
 
