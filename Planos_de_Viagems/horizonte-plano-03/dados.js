@@ -40,6 +40,13 @@ const PLANOS = [
       ["Intervalo para refeição", "Mínimo de 1 hora"],
       ["Descanso preventivo", "30 minutos"],
       ["Interjornada", "11 horas ininterruptas"]
+    ],
+     contatos: [
+      { nome: "Monitoramento", telefone: "(98) 8405-0100" },
+      { nome: "Ana Lucia", cargo: "Técnica de Segurança", telefone: "(98) 8731-6827" },
+      { nome: "Elisama", cargo: "Supervisor de Operações", telefone: "(98) 8405-6064" },
+      { nome: "Rayton Froz", cargo: "Coordenador de Operação", telefone: "(98) 8116-5632" },
+      { nome: "Luis Vilhena", cargo: "Gerente de Filial", telefone: "(92) 9124-3931" }
     ]
   },
   {
@@ -90,8 +97,8 @@ const PLANOS = [
     contatos: [
       { nome: "Monitoramento", telefone: "(98) 8405-0100" },
       { nome: "Ana Lucia", cargo: "Técnica de Segurança", telefone: "(98) 8731-6827" },
-      { nome: "Elisama", cargo: "Supervisor de Operações", telefone: "(98) 8433-9274" },
-      { nome: "Rayton Froz", cargo: "Coordenador de Operação", telefone: "(98) 8593-5606" },
+      { nome: "Elisama", cargo: "Supervisor de Operações", telefone: "(98) 8405-6064" },
+      { nome: "Rayton Froz", cargo: "Coordenador de Operação", telefone: "(98) 8116-5632" },
       { nome: "Luis Vilhena", cargo: "Gerente de Filial", telefone: "(92) 9124-3931" }
     ]
   },
@@ -141,7 +148,8 @@ const PLANOS = [
     contatos: [
       { nome: "Monitoramento", telefone: "(98) 8405-0100" },
       { nome: "Ana Lucia", cargo: "Técnica de Segurança", telefone: "(98) 8731-6827" },
-      { nome: "Rayton Froz", cargo: "Coordenador de Operação", telefone: "(98) 8593-5606" },
+      { nome: "Elisama", cargo: "Supervisor de Operações", telefone: "(98) 8405-6064" },
+      { nome: "Rayton Froz", cargo: "Coordenador de Operação", telefone: "(98) 8116-5632" },
       { nome: "Luis Vilhena", cargo: "Gerente de Filial", telefone: "(92) 9124-3931" }
     ]
   }
